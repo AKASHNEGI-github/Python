@@ -16,6 +16,65 @@ using triple quotes
 """
 ```
 
+### What are Functions in Python
+Python functions are reusable blocks of code used to perform a specific task. They help organize programs into smaller sections and execute the same logic whenever needed by calling the function.
+```py
+def fun():
+    print("Hello World!")
+    
+fun() # Hello World!
+```
+
+### What are Pass Statement in Python
+The pass statement in Python is a placeholder that does nothing when executed.
+
+- It is used to keep code blocks valid where a statement is required but no logic is needed yet.
+- Examples situations where pass is used are empty functions, classes, loops or conditional blocks.
+
+Use Cases
+- In Functions: The pass keyword in a function is used when we define a function but don't want to implement its logic immediately. It allows the function to be syntactically valid, even though it doesn't perform any actions yet.
+```py
+def fun():
+    pass
+
+fun()
+```
+
+- In Conditional Statements: In conditional statements, when no action is needed but a block is still required, pass statement acts as a placeholder to keep the code syntactically valid.
+```py
+x = 10
+
+if x > 5:
+    pass  
+else:
+    print("x is 5 or less")
+```
+
+- In Loops: In loops, pass acts as a placeholder when a code block is required syntactically, but you don't want to write any logic for it yet.
+```py
+for i in range(5):
+    if i == 3:
+        pass  
+    else:
+        print(i)
+```
+
+- In Classes: The pass statement allows defining empty classes or methods that act as placeholders until actual functionality is added later.
+```py
+class EmptyClass:
+    pass  
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def greet(self):
+        pass 
+
+p = Person("Emily", 30)
+```
+
 ### What are `*args` and `**kwargs` in Python
 `*args` and `**kwargs` are used to allow functions to accept an arbitrary number of arguments. These features provide great flexibility when designing functions that need to handle a varying number of inputs.
 
@@ -66,10 +125,79 @@ student_info("Math", "Science", "English", Name="Alice", Age=20, City="New York"
 # Details: {'Name': 'Alice', 'Age': 20, 'City': 'New York'}
 ```
 
+### What are First Class functions in Python
+In Python, functions are treated as first-class objects. This means they can be used just like numbers, strings, or any other variable. You can:
+- Assign functions to variables.
+- Pass them as arguments to other functions.
+- Return them from functions.
+- Store them in data structures such as lists or dictionaries.
+
+Characteristics of First-Class Functions
+- Assigning Functions to Variables
+```py
+def msg(name):
+    return f"Hello, {name}!"
+
+# Assigning the function to a variable
+f = msg
+
+# Calling the function using the variable
+print(f("Emma")) # Hello, Emma!
+```
+
+- Passing Functions as Arguments
+```py
+def msg(name):
+    return f"Hello, {name}!"
+
+def fun1(fun2, name):
+    return fun2(name)
+
+# Passing the msg function as an argument
+print(fun1(msg, "Alex")) # Hello, Alex!
+```
+
+- Returning Functions from Other Functions
+```py
+def fun1(msg):
+    def fun2():
+        return f"Message: {msg}"
+    return fun2
+
+# Getting the inner function
+func = fun1("Hello, World!")
+print(func()) # Message: Hello, World!
+```
+
+- Storing Functions in Data Structures
+```py
+def add(x, y):
+    return x + y
+
+def subtract(x, y):
+    return x - y
+
+# Storing functions in a dictionary
+d = {
+    "add": add,
+    "subtract": subtract
+}
+
+# Calling functions from the dictionary
+print(d["add"](5, 3)) # 8
+print(d["subtract"](5, 3)) # 2
+```
+
 ### What are Lambda Functions in Python
 Lambda functions are small anonymous functions, meaning they do not have a defined name. These are small, short-lived functions used to pass simple logic to another function.
 - Contain only one expression.
 - Result of that expression is returned automatically (no return keyword needed).
+- Example: A lambda function is defined to convert a string to its upper case using upper().
+```py
+a = 'akash'
+upper = lambda x: x.upper()  
+print(upper(a)) # AKASH
+```
 
 Syntax
 ```py
