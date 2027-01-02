@@ -359,6 +359,60 @@ addition(5, 9)
 ```
 
 
+
+### What is `__init__` in Python
+`__init__()` method is a constructor which is automatically called when a new object of a class is created. Its main purpose is to initialize the object’s attributes and set up its initial state. When an object is created, memory is allocated for it and `__init__` helps organize that memory by assigning values to attributes.
+
+- `__init__()` with Parameters
+```py
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+a = Person("Akash", 25)
+
+print(a.name, a.age) # Akash 25
+```
+- self: refers to the current object (always the first parameter).
+- name and age: parameters passed when creating the object.
+- self.name and self.age: object attributes that store these values.
     
-    
-    
+- Default Parameters in `__init__()`
+```py
+class Dog:
+    def __init__(self, name, breed="Mixed", age=1):
+        self.name = name
+        self.breed = breed
+        self.age = age
+
+a = Dog("Buddy")
+b = Dog("Max", "Golden Retriever", 5)
+
+print(a.name, a.breed, a.age) # Buddy Mixed 1
+print(b.name, b.breed, b.age) # Max Golden Retriever 5
+```
+- breed="Mixed" and age=1 are default values.
+- When creating Dog("Buddy"), Python uses the defaults, breed = "Mixed", age = 1.
+- When creating Dog ("Max", "Golden Retriever", 5), the defaults are overwritten by the provided values.
+
+
+- `__init__()` Method with Inheritance
+```py
+class A:
+    def __init__(self):
+        print("A init called")
+
+class B(A):
+    def __init__(self):
+        super().__init__()   # Call parent __init__
+        print("B init called")
+
+obj = B()
+
+# A init called
+# B init called
+```
+- When obj = B() is created, Python first calls B.`__init__()`. Inside B.`__init__`, the line super().`__init__()` calls the parent’s (A) constructor.
+- As a result, "A init called" is printed first.
+- After the parent class initialization completes, remaining code in B.`__init__()` executes and "B init called" is printed.
